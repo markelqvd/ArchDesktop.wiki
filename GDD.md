@@ -135,7 +135,7 @@ Estas interacciones se convierten en Puntos de Actividad (PA).
 
 El sistema representa el trabajo realizado por el equipo arqueológico como consecuencia de la actividad del jugador.
 
-Objetivos
+**Objetivos**
 
 Integrar el juego con la actividad cotidiana del usuario.
 
@@ -143,31 +143,27 @@ Evitar que el jugador tenga que realizar clics repetitivos dentro del juego.
 
 Crear una progresión que continúe mientras el juego está minimizado o en segundo plano.
 
-Reglas
+**Reglas**
 
-Cada interacción registrada genera inicialmente 1 PA.
+* Cada interacción registrada genera inicialmente 1 PA.
+* El sistema puede registrar principalmente clics de ratón y pulsaciones de teclado.
+* El juego utiliza estos eventos únicamente como contadores.
+* No se almacena el contenido introducido por el usuario.
+* El sistema contará con un límite de eventos por segundo para evitar progresiones descontroladas.
+* Las acciones pueden producir progreso incluso si el juego no está en primer plano.
+* El jugador podrá desactivar la detección global desde las opciones.
 
-El sistema puede registrar principalmente clics de ratón y pulsaciones de teclado.
-
-El juego utiliza estos eventos únicamente como contadores.
-
-No se almacena el contenido introducido por el usuario.
-
-El sistema contará con un límite de eventos por segundo para evitar progresiones descontroladas.
-
-Las acciones pueden producir progreso incluso si el juego no está en primer plano.
-
-El jugador podrá desactivar la detección global desde las opciones.
-
-Propuesta inicial
+**Propuesta inicial**
 
 1.000 PA = 1 intento de hallazgo en la primera zona.
 
 Este valor será modificable durante las pruebas de balance.
 
-4.2. Sistema de excavación
+Se puede llegar a aleatorizar y que por cada clic haya x probabilidad de que salte un hallazgo.
 
-Descripción general
+## 4.2. Sistema de excavación
+
+**Descripción general**
 
 La excavación representa el progreso general de la expedición actual.
 
@@ -175,7 +171,7 @@ Cada vez que el jugador consigue suficientes Puntos de Actividad, el equipo arqu
 
 La excavación funciona de manera continua mientras existan objetivos disponibles en la zona.
 
-Objetivos
+**Objetivos**
 
 Convertir la actividad del usuario en una progresión comprensible.
 
@@ -183,27 +179,23 @@ Crear expectativa ante la posibilidad de encontrar un objeto.
 
 Mantener el juego funcionando sin atención constante.
 
-Reglas
+**Reglas**
 
-La excavación tiene una barra de progreso.
+* La excavación tiene una barra de progreso.
+* Al completarse se genera un hallazgo.
+* El progreso sobrante se conserva para el siguiente hallazgo.
+* Las mejoras pueden aumentar la cantidad de progreso generado por actividad.
+* Los ayudantes pueden generar progreso independientemente de la actividad del jugador.
 
-Al completarse se genera un hallazgo.
+## 4.3. Sistema de hallazgos
 
-El progreso sobrante se conserva para el siguiente hallazgo.
-
-Las mejoras pueden aumentar la cantidad de progreso generado por actividad.
-
-Los ayudantes pueden generar progreso independientemente de la actividad del jugador.
-
-4.3. Sistema de hallazgos
-
-Descripción general
+**Descripción general**
 
 Cada hallazgo genera un objeto procedente de la zona actual.
 
 Los objetos están divididos en diferentes niveles de rareza.
 
-Objetivos
+**Objetivos**
 
 Crear sensación de descubrimiento.
 
@@ -211,11 +203,11 @@ Incentivar la colección.
 
 Generar variedad dentro de una misma zona.
 
-Reglas
+**Reglas**
 
 Cada objeto pertenece a una colección concreta.
 
-Ejemplo:
+**Ejemplo:**
 
 Zona: Yacimiento romano
 
@@ -239,15 +231,15 @@ Los primeros descubrimientos priorizarán objetos que todavía no hayan sido enc
 
 Una vez completada una colección, los hallazgos posteriores serán principalmente duplicados.
 
-4.4. Restauración de objetos
+## 4.4. Restauración de objetos
 
-Descripción general
+**Descripción general**
 
 Cuando el jugador descubre un objeto por primera vez, debe restaurarlo mediante un pequeño puzzle.
 
 Este sistema constituye la principal interacción directa del juego.
 
-Objetivos
+**Objetivos**
 
 Evitar que el descubrimiento sea solamente una recompensa numérica.
 
@@ -255,63 +247,58 @@ Dar importancia a encontrar objetos nuevos.
 
 Crear una actividad breve que justifique volver al juego.
 
-Reglas
+**Reglas**
 
 El puzzle tendrá diferentes acciones dependiendo del objeto.
 
 Ejemplo:
 
-1. Limpiar
+* 1. Limpiar
 
 Mover el cursor por las zonas correctas.
 
 Retirar suciedad.
 
-2. Reconstruir
+* 2. Reconstruir
 
 Girar y encajar fragmentos.
 
-3. Examinar
+* 3. Examinar
 
 Seleccionar detalles o símbolos relevantes.
 
-4. Confirmar restauración
+* 4. Confirmar restauración
 
 Completar el proceso y añadir la pieza al museo.
 
-Duración objetivo
+**Duración objetivo**
 
 10-30 segundos por restauración.
 
-Recompensa
+**Recompensa**
 
 Al completar el puzzle:
 
-Se registra un nuevo objeto en la colección.
+* Se registra un nuevo objeto en la colección.
+* Se añade al museo.
+* Se obtiene una recompensa monetaria inicial.
+* El objeto comienza a generar ingresos pasivos.
 
-Se añade al museo.
+## 4.5. Objetos repetidos
 
-Se obtiene una recompensa monetaria inicial.
-
-El objeto comienza a generar ingresos pasivos.
-
-4.5. Objetos repetidos
-
-Descripción general
+**Descripción general**
 
 Si el jugador encuentra un objeto que ya posee, no se activa el puzzle de restauración.
 
 El duplicado representa una nueva copia del mismo objeto y aumenta su nivel.
 
-Objetivos
+**Objetivos**
 
-Evitar interrumpir constantemente al jugador.
+* Evitar interrumpir constantemente al jugador.
+* Mantener el valor de los hallazgos después de completar una colección.
+* Crear progresión a largo plazo.
 
-Mantener el valor de los hallazgos después de completar una colección.
-
-Crear progresión a largo plazo.
-
-Reglas
+**Reglas**
 
 Ejemplo:
 
@@ -328,91 +315,74 @@ Cada nuevo duplicado aumenta el nivel del objeto.
 
 El coste de cada siguiente nivel aumenta progresivamente.
 
-4.6. Museo
+## 4.6. Museo
 
-Descripción general
+**Descripción general**
 
 El museo es el espacio en el que se almacenan y muestran los objetos encontrados.
 
 Representa visualmente el progreso del jugador y constituye la principal fuente de ingresos.
 
-Objetivos
+**Objetivos**
 
-Dar un propósito a los descubrimientos.
+* Dar un propósito a los descubrimientos.
+* Mostrar visualmente la evolución del jugador.
+* Generar monedas de manera pasiva.
+* Crear una sensación de colección permanente.
 
-Mostrar visualmente la evolución del jugador.
-
-Generar monedas de manera pasiva.
-
-Crear una sensación de colección permanente.
-
-Reglas
+**Reglas**
 
 Cada objeto restaurado se añade al museo.
 
 Los objetos pueden mostrar:
 
-nombre;
-
-época;
-
-zona de origen;
-
-rareza;
-
-nivel;
-
-generación de monedas.
+* nombre;
+* época;
+* zona de origen;
+* rareza;
+* nivel;
+* generación de monedas.
 
 Inicialmente, el museo tendrá una única sala.
 
 Posteriormente podrán desbloquearse nuevas salas.
 
-4.7. Economía
+## 4.7. Economía
 
-Descripción general
+**Descripción general**
 
 Las monedas representan los ingresos generados por la actividad del museo.
 
 Se utilizan para mejorar la capacidad de excavación y desbloquear contenido.
 
-Objetivos
+**Objetivos**
 
-Crear una progresión a largo plazo.
+* Crear una progresión a largo plazo.
+* Permitir que el jugador transforme los descubrimientos en mejoras.
+* Crear diferencias claras entre las primeras horas y las posteriores.
 
-Permitir que el jugador transforme los descubrimientos en mejoras.
+**Fuentes de monedas**
 
-Crear diferencias claras entre las primeras horas y las posteriores.
+* Objetos expuestos.
+* Subida de nivel de objetos.
+* Bonificaciones por completar colecciones.
+* Posibles exposiciones especiales.
 
-Fuentes de monedas
+**Gastos principales**
 
-Objetos expuestos.
+* Potencia de excavación.
+* Ayudantes.
+* Nuevas zonas.
+* Mejoras del museo.
+* Mejoras de restauración.
 
-Subida de nivel de objetos.
+## 4.8. Mejoras de excavación
 
-Bonificaciones por completar colecciones.
-
-Posibles exposiciones especiales.
-
-Gastos principales
-
-Potencia de excavación.
-
-Ayudantes.
-
-Nuevas zonas.
-
-Mejoras del museo.
-
-Mejoras de restauración.
-
-4.8. Mejoras de excavación
-
-Descripción general
+**Descripción general**
 
 El jugador puede invertir las monedas obtenidas para acelerar su progresión.
 
-Mejoras iniciales
+**Mejoras iniciales**
 
 Potencia de excavación
 
@@ -420,60 +390,56 @@ Aumenta los PA generados por cada interacción.
 
 Ejemplo:
 
-Nivel 1: 1 PA
-Nivel 2: 2 PA
-Nivel 3: 4 PA
-Nivel 4: 7 PA
+* Nivel 1: 1 PA
+* Nivel 2: 2 PA
+* Nivel 3: 4 PA
+* Nivel 4: 7 PA
 
-Herramientas
+**Herramientas**
 
 Reduce progresivamente el número de PA necesarios para generar un hallazgo.
 
-Equipo arqueológico
+**Equipo arqueológico**
 
 Aumenta las posibilidades de encontrar objetos raros.
 
-4.9. Ayudantes
+## 4.9. Ayudantes
 
-Descripción general
+**Descripción general**
 
 El jugador puede contratar arqueólogos que continúan trabajando aunque el usuario no esté interactuando activamente con el ordenador.
 
-Objetivos
+**Objetivos**
 
-Crear progresión pasiva.
+* Crear progresión pasiva.
+* Reducir la dependencia de la actividad del jugador.
+* Permitir que el museo y la excavación evolucionen cuando el usuario se ausenta.
 
-Reducir la dependencia de la actividad del jugador.
-
-Permitir que el museo y la excavación evolucionen cuando el usuario se ausenta.
-
-Reglas
+**Reglas**
 
 Cada ayudante proporciona una cantidad determinada de PA por segundo.
 
 Ejemplo:
 
-Ayudante I: +0,5 PA/s
-Ayudante II: +2 PA/s
-Ayudante III: +5 PA/s
+* Ayudante I: +0,5 PA/s
+* Ayudante II: +2 PA/s
+* Ayudante III: +5 PA/s
 
 El coste de contratar y mejorar ayudantes aumenta progresivamente.
 
-4.10. Nuevas zonas arqueológicas
+## 4.10. Nuevas zonas arqueológicas
 
-Descripción general
+**Descripción general**
 
 El jugador puede desbloquear nuevas localizaciones con diferentes colecciones y objetos.
 
-Objetivos
+**Objetivos**
 
-Aumentar la variedad.
+* Aumentar la variedad.
+* Introducir nuevas colecciones.
+* Crear objetivos de progresión a medio y largo plazo.
 
-Introducir nuevas colecciones.
-
-Crear objetivos de progresión a medio y largo plazo.
-
-Propuesta de scope inicial
+**Propuesta**
 
 Zona 1 — Yacimiento local
 
@@ -487,45 +453,36 @@ Zona 3 — Templo enterrado
 
 Objetos raros y puzzles de restauración ligeramente más complejos.
 
-Para la primera versión jugable será suficiente implementar completamente las dos primeras zonas.
+## 4.11. Rareza de objetos
 
-4.11. Rareza de objetos
-
-Descripción general
+**Descripción general**
 
 Los objetos tendrán diferentes niveles de rareza.
 
-Propuesta
+**Propuesta**
 
-Común
-
-Poco común
-
-Raro
-
-Muy raro
-
-Reliquia
+* Común
+* Poco común
+* Raro
+* Muy raro
+* Reliquia
 
 La rareza afecta principalmente a:
 
-probabilidad de aparición;
-
-recompensa inicial;
-
-ingresos generados;
-
-valor visual dentro del museo.
+* probabilidad de aparición;
+* recompensa inicial;
+* ingresos generados;
+* valor visual dentro del museo.
 
 Los objetos raros pueden tener puzzles de restauración ligeramente diferentes.
 
-4.12. Notificaciones y eventos
+## 4.12. Notificaciones y eventos
 
-Descripción general
+**Descripción general**
 
 El juego debe informar al usuario cuando existe algo relevante sin exigir que vuelva inmediatamente.
 
-Eventos posibles
+**Eventos posibles**
 
 “Se ha encontrado algo.”
 
@@ -535,58 +492,81 @@ Eventos posibles
 
 “Nueva zona disponible.”
 
-Objetivos
+**Objetivos**
 
 Mantener al jugador informado sin convertir el juego en una fuente constante de interrupciones.
 
-4.13. Guardado
+## 4.13. Guardado
 
-Descripción general
+**Descripción general**
 
 El progreso del jugador se guarda automáticamente.
 
 Datos guardados
 
-monedas;
-
-objetos descubiertos;
-
-niveles de objetos;
-
-zonas desbloqueadas;
-
-ayudantes;
-
-mejoras;
-
-progreso actual de excavación;
-
-configuración.
+* monedas;
+* objetos descubiertos;
+* niveles de objetos;
+* zonas desbloqueadas;
+* ayudantes;
+* mejoras;
+* progreso actual de excavación;
+* configuración.
 
 El juego deberá guardar automáticamente después de acciones importantes y periódicamente.
 
-4.14. Configuración de actividad y privacidad
+## 4.14. Configuración de actividad y privacidad
 
-Descripción general
+**Descripción general**
 
 Debido a que el juego detecta actividad fuera de su ventana, el jugador tendrá control sobre este sistema.
 
-Opciones
+**Opciones**
 
-Activar/desactivar detección global.
+* Activar/desactivar detección global.
+* Activar únicamente ratón.
+* Activar únicamente teclado.
+* Ajustar sensibilidad.
+* Pausar temporalmente la actividad.
+* Limitar la actividad máxima por segundo.
 
-Activar únicamente ratón.
-
-Activar únicamente teclado.
-
-Ajustar sensibilidad.
-
-Pausar temporalmente la actividad.
-
-Limitar la actividad máxima por segundo.
-
-Regla importante
+**Regla importante**
 
 El juego no debe almacenar qué ha escrito el usuario ni el contenido de las aplicaciones utilizadas.
 
 Solo se utilizarán los eventos necesarios para calcular el progreso.
+
+## 5. OBJETIVOS DEL USUARIO
+
+El juego no tendrá una condición de derrota tradicional.
+
+El objetivo del jugador será construir y hacer crecer su propio museo mediante la investigación arqueológica.
+
+**Objetivos a corto plazo**
+
+* Mantener la excavación activa.
+* Encontrar el siguiente objeto.
+* Restaurar objetos nuevos.
+* Conseguir monedas.
+* Comprar la siguiente mejora.
+
+**Objetivos a medio plazo**
+
+* Completar colecciones.
+* Aumentar el nivel de los objetos.
+* Contratar ayudantes.
+* Mejorar el museo.
+* Desbloquear nuevas zonas.
+
+**Objetivos a largo plazo**
+
+* Completar todas las colecciones.
+* Encontrar las piezas más raras.
+* Maximizar los objetos del museo.
+* Desbloquear todas las zonas.
+* Crear un museo completo que represente el progreso del jugador.
+
+**Objetivo principal**
+
+Construir una colección arqueológica completa y desarrollar el museo mientras el juego acompaña al jugador durante su uso cotidiano del ordenador.
+
