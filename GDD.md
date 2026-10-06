@@ -96,64 +96,123 @@ mirar → jugar un pequeño puzzle → recibir una recompensa → continuar con 
 ## Flujo principal
 
 ┌─────────────────────────┐
+
 │     Juego en escritorio │
+
 └────────────┬────────────┘
+
              │
+
              ▼
+
 ┌─────────────────────────┐
+
 │ Detectar actividad      │
+
 │ del usuario             │
+
 └────────────┬────────────┘
+
              │
+
              ▼
+
 ┌─────────────────────────┐
+
 │ Aumentar progreso de    │
+
 │ excavación              │
+
 └────────────┬────────────┘
+
              │
+
        ¿Umbral alcanzado?
+
           /          \
+
         NO            SÍ
+
         │             │
+
         │             ▼
+
         │      ┌───────────────┐
+
         │      │ Nuevo hallazgo│
+
         │      └───────┬───────┘
+
         │              │
+
         │       ¿Objeto nuevo?
+
         │          /        \
+
         │        SÍ          NO
+
         │        │            │
+
         │        ▼            ▼
+
         │ ┌────────────┐ ┌──────────────┐
+
         │ │ Restaurar  │ │ Subir nivel  │
+
         │ │ objeto     │ │ del objeto   │
+
         │ └─────┬──────┘ └──────┬───────┘
+
         │       │               │
+
         │       └───────┬───────┘
+
         │               ▼
+
         │      ┌─────────────────┐
+
         └─────►│ Añadir al museo │
+
                └────────┬────────┘
+
                         │
+
                         ▼
+
                ┌─────────────────┐
+
                │ Generar monedas │
+
                └────────┬────────┘
+
                         │
+
                         ▼
+
                ┌─────────────────┐
+
                │ Comprar mejoras │
+
                └────────┬────────┘
+
                         │
+
               ¿Nueva zona disponible?
+
                     /          \
+
                   NO            SÍ
+
                   │             │
+
                   └──────┬──────┘
+
                          ▼
+
                   Nueva zona de
+
                     excavación
+
 
 ## Estados principales del juego
 
