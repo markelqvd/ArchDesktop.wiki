@@ -536,7 +536,7 @@ El juego no debe almacenar qué ha escrito el usuario ni el contenido de las apl
 
 Solo se utilizarán los eventos necesarios para calcular el progreso.
 
-## 5. OBJETIVOS DEL USUARIO
+# 5. OBJETIVOS DEL USUARIO
 
 El juego no tendrá una condición de derrota tradicional.
 
